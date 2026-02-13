@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Forever Love ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins&display=swap" rel="stylesheet">
+
+<style>
+  /* ===== NIGHT SKY BACKGROUND ===== */
+
+#distance{
+  background:
+    radial-gradient(circle at 30% 20%, #1a2a6c, transparent 40%),
+    radial-gradient(circle at 70% 80%, #b21f1f, transparent 40%),
+    radial-gradient(circle at 50% 50%, #000000, #020111 70%);
+  overflow:hidden;
+  color:white;
+}
+
+
+
+
+
+
+
+/* big stars */
+.star{
+  position:absolute;
+  width:6px;
+  height:6px;
+  background:white;
+  border-radius:50%;
+  box-shadow:0 0 12px white, 0 0 20px white;
+  animation: twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle{
+  from{opacity:0.3; transform:scale(0.8);}
+  to{opacity:1; transform:scale(1.3);}
+}
+
+
+  #touchHeart{
+  position:absolute;
+  font-size:45px;
+  right:12%;
+  top:40%;
+  opacity:0;
+  transition:opacity 1s, transform 0.6s;
+}
+
+#touchHeart.show{
+  opacity:1;
+  transform:scale(1.3);
+}
+
+  /* Distance page */
+#distance{
+  background: radial-gradient(circle,#0b0b2b,#000);
+  color:white;
+}
+
+/* plane animation */
+#plane{
+  position:absolute;
+  font-size:40px;
+  left:10%;
+  top:60%;
+  transition:all 5s linear;
+}
+
+/* heart destination */
+#touchHeart{
+  position:absolute;
+  font-size:45px;
+  right:12%;
+  top:40%;
+  cursor:pointer;
+  opacity:0;
+  transition:opacity 1s;
+}
+
+body{
+  margin:0;
+  background:black;
+  color:white;
+  font-family: 'Poppins', sans-serif;
+  text-align:center; /* removed overflow hidden */
+}
+h1, h2, .love-text{
+  font-family: 'Great Vibes', cursive;
+  font-size: 40px;
+}
+.heart-img{
+  width:120px;          /* image size */
+  margin-bottom:10px;   /* heading sanga gap */
+}
+
+
+.screen{
+  position:absolute;
+  width:100%;
+  height:100%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  padding:20px;
+  overflow-y:auto; /* ⭐ allows scroll so buttons never hide */
+}
+
+.hidden{display:none}
+
+/* floating hearts */
+.float{
+  position:absolute;
+  font-size:22px;
+  animation:floatUp 10s linear infinite;
+  opacity:0.7;
+}
+@keyframes floatUp{
+  from{transform:translateY(0)}
+  to{transform:translateY(-120vh)}
+}
+
+/* START */
+#start{
+  background:radial-gradient(circle,#ffdde1,#ee9ca7);
+  color:#6b0f1a;
+}
+
+.heart-btn{
+  width:95px;height:95px;border-radius:50%;
+  background:rgba(255,255,255,0.4);
+  display:flex;align-items:center;justify-content:center;
+  font-size:42px;cursor:pointer;
+  box-shadow:0 0 40px pink;
+}
+
+/* LOVE LETTER */
+#surprise{background:linear-gradient(#ffd6e7,#ffc0cb)}
+
+.letter{
+  background:rgba(255,255,255,0.85);
+  color:#5a1a2a;
+  padding:40px;
+  border-radius:18px;
+  max-width:420px;
+  font-family:Georgia,serif;
+  box-shadow:0 20px 50px rgba(0,0,0,.3);
+  line-height:1.7;
+}
+
+.btn{
+  margin-top:20px;
+  padding:12px 26px;
+  border:none;border-radius:30px;
+  background:linear-gradient(45deg,#ff4b7d,#ff7aa2);
+  color:white;cursor:pointer;
+  box-shadow:0 0 15px rgba(255,105,180,0.6);
+  transition:.3s;
+}
+.btn:hover{transform:scale(1.08)}
+
+/* JOURNEY MEMORIES DESIGN */
+.journey-title{
+  font-size:42px;
+  color:#ff9ac1;
+  margin-bottom:18px;
+  text-shadow:0 0 25px rgba(255,105,180,0.8);
+}
+
+.journey-gallery{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(110px,1fr));
+  gap:14px;
+  max-width:520px;
+}
+
+.memory{
+  width:100%;
+  height:120px;
+  object-fit:cover;
+  border-radius:18px;
+  opacity:0;
+  transform:scale(0.6);
+  transition:all 0.8s ease;
+  box-shadow:0 0 20px rgba(255,105,180,0.6);
+  background:linear-gradient(45deg,#ff4b7d,#ff7aa2);
+}
+
+.memory.show{
+  opacity:1;
+  transform:scale(1);
+}
+
+/* FINAL VIDEO */
+#final{background:radial-gradient(circle,#1a001f,#000)}
+video{width:250px;border-radius:20px;box-shadow:0 0 25px pink}
+
+/* GIFT */
+#gift{background:radial-gradient(circle,#2b0033,#000)}
+.gift-img{
+  width:260px;border-radius:20px;
+  box-shadow:0 0 30px pink;margin-bottom:15px;
+}
+
+/* MARRIAGE */
+#marriage{background:radial-gradient(circle,#3a003f,#000)}
+
+.gallery{
+  display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:20px
+}
+.gallery img{
+  width:150px;height:180px;object-fit:cover;border-radius:16px;
+  box-shadow:0 0 20px pink;transition:.3s;
+}
+.gallery img:hover{transform:scale(1.07)}
+
+/* HUG FINAL */
+#hug{background:black}
+#hug img{
+  width:260px;border-radius:22px;
+  box-shadow:0 0 40px rgba(255,105,180,0.6);
+  margin:20px 0;
+}
+/* HEART FINAL */
+#heartFinal{
+  background: radial-gradient(circle,#ff4da6,#6a0dad,#120014);
+}
+
+.center-heart{
+  position:absolute;
+  top:50%;
+  left:50%;
+  width:40px;
+  height:40px;
+  background:#ff6aa9;
+  transform:translate(-50%,-50%) rotate(-45deg);
+  animation:beat 1s infinite;
+  box-shadow:0 0 25px #ff6aa9;
+}
+.center-heart::before,
+.center-heart::after{
+  content:"";
+  position:absolute;
+  width:40px;
+  height:40px;
+  background:#ff6aa9;
+  border-radius:50%;
+}
+.center-heart::before{ top:-20px; }
+.center-heart::after{ left:20px; }
+
+@keyframes beat{
+  0%,100%{ transform:translate(-50%,-50%) rotate(-45deg) scale(1); }
+  50%{ transform:translate(-50%,-50%) rotate(-45deg) scale(1.25); }
+}
+
+#heartCanvas{
+  position:absolute;
+  inset:0;
+}
+</style>
+</head>
+
+<body>
+
+<script>
+/* floating hearts background */
+for(let i=0;i<25;i++){
+ let h=document.createElement("div");
+ h.className="float";
+ h.innerHTML="❤️";
+ h.style.left=Math.random()*100+"vw";
+ h.style.top=Math.random()*100+"vh";
+ document.body.appendChild(h);
+}
+</script>
+<!-- DISTANCE LOVE PAGE -->
+<div class="screen" id="distance">
+  <div class="moon"></div>
+  <div class="stars"></div>
+  <div class="moon"></div>
+
+<div class="star" style="top:20%; left:15%;"></div>
+<div class="star" style="top:35%; left:70%;"></div>
+<div class="star" style="top:60%; left:40%;"></div>
+<div class="star" style="top:75%; left:80%;"></div>
+<div class="star" style="top:50%; left:10%;"></div>
+
+
+  <h1>From Nepal to Europe ✈️❤️</h1>
+  <p>No matter the distance… my heart always finds you jaan.</p>
+
+  <!-- Plane -->
+  <div id="plane">✈️</div>
+
+  <!-- Heart in Europe -->
+  <div id="touchHeart" onclick="openLogin()">❤️</div>
+
+</div>
+
+<!-- SECRET NAME PAGE -->
+<div class="screen hidden" id="login">
+
+  <h1>Only My Love Can Enter 💖</h1>
+  <p>Type my favorite name for you to open my heart…</p>
+
+  <input id="nameInput" type="text"
+         placeholder="Enter the secret name"
+         style="padding:12px;border-radius:10px;border:none;margin-top:10px;">
+
+  <br>
+  <button class="btn" onclick="checkName()">Open My Heart 💌</button>
+
+  <p id="errorMsg" style="color:red;margin-top:10px;"></p>
+</div>
+
+</script>
+<div class="screen hidden" id="start">
+<h1>Happy Valentine’s Day Jaan ❤️</h1>
+<p>Every heartbeat whispers your name…</p>
+<div class="heart-btn" onclick="openSurprise()">❤️</div>
+</div>
+
+<!-- LOVE LETTER -->
+<div class="screen hidden" id="surprise">
+<div class="letter">
+<img src="luna9.png" class="heart-img">
+<h2>Message From My Heart💌</h2>
+<p>
+No matter how far the distance is,<br>
+my heart always finds you.<br>
+You are my today, my tomorrow,<br>
+and every beautiful dream in between. ❤️
+</p>
+<button class="btn" onclick="startJourney()">Begin Our Journey</button>
+</div>
+</div>
+
+<!-- JOURNEY / OUR MEMORIES -->
+<div class="screen hidden" id="journey">
+
+  <h1 class="journey-title">Our Memories ❤️</h1>
+
+  <div class="journey-gallery">
+    <img src="s2.jpeg" class="memory">
+    <img src="m2.jpeg" class="memory">
+    <img src="m3.jpeg" class="memory">
+    <img src="n1.jpeg" class="memory">
+    <img src="m5.jpeg" class="memory">
+    <img src="m6.jpeg" class="memory">
+    <img src="m7.jpeg" class="memory">
+    <img src="m8.jpeg" class="memory">
+    <img src="m9.jpeg" class="memory">
+    <img src="b1.JPG" class="memory">
+    <img src="s3.jpeg" class="memory">
+    <img src="s1.jpeg" class="memory">
+  </div>
+
+</div>
+
+<!-- FINAL VIDEO -->
+<div class="screen hidden" id="final">
+<h1>Forever Yours Jaan❤️</h1>
+<video autoplay loop muted playsinline>
+<source src="luna4.mp4" type="video/mp4">
+</video>
+<br><br>
+<button class="btn" onclick="openGift()">Open Your Gift 🎁</button>
+</div>
+
+<!-- GIFT -->
+<div class="screen hidden" id="gift">
+<img src="p.JPG" class="gift-img">
+<h2>For You, My Love 💝</h2>
+<p>
+You are the most beautiful gift of my life.<br>
+You are my today, my tomorrow, and my forever.<br>
+In every life, in every world,<br>
+I will always choose only you. ❤️
+</p>
+<button class="btn" onclick="openMarriage()">After Marriage Life 💍</button>
+</div>
+
+<!-- MARRIAGE -->
+<div class="screen hidden" id="marriage">
+<h2>Our Life After Marriage 💍</h2>
+<p>
+We fought, we cried, we misunderstood…<br>
+but our love never became less.<br><br>
+Life tested us with fights, distance, and quiet tears,<br>
+yet it could never take away the love we share.<br><br>
+In every life, through every storm,<br>
+I will still choose you My Love ❤️<br>
+
+</p>
+
+<div class="gallery">
+<img src="v1.png">
+<img src="v2.png">
+<img src="v3.png">
+<img src="v4.png">
+</div>
+
+<br>
+<button class="btn" onclick="openHug()">Our Forever 🤍</button>
+</div>
+
+<!-- HUG FINAL -->
+<div class="screen hidden" id="hug">
+<h1>Together Forever ❤️</h1>
+
+<img src="jibas.jpg">
+
+<p style="max-width:340px; line-height:1.7;">
+No matter how many storms come in life…<br>
+we will always find our way back<br>
+into each other’s arms. 💖
+<br><br>
+<b>Forever… you and me.</b>
+</p>
+<!-- ⭐ FINAL BUTTON ADDED -->
+<button class="btn" onclick="openHeartFinal()">💖</button>
+
+
+</div>
+<!-- HEART FINAL -->
+<div class="screen hidden" id="heartFinal">
+<h2 class="love-text">
+I Love You My Love ❤️<br>Happy Valentine's Day.
+</h2>
+<canvas id="heartCanvas"></canvas>
+</div>
+
+<audio id="music" loop>
+<source src="luna.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  /* open secret login page */
+function openLogin(){
+  document.getElementById("distance").classList.add("hidden");
+  document.getElementById("login").classList.remove("hidden");
+}
+setTimeout(()=>{
+  document.getElementById("touchHeart").classList.add("show");
+}, 5200);
+
+
+/* start plane animation when page loads */
+window.onload = () => {
+
+  /* plane starts flying */
+  setTimeout(()=>{
+    document.getElementById("plane").style.left = "75%";
+  }, 500);
+
+  /* heart appears when plane reaches */
+  setTimeout(()=>{
+    document.getElementById("touchHeart").style.opacity = "1";
+  }, 5200);
+
+  /* automatically open secret page after touching heart */
+  setTimeout(()=>{
+    document.getElementById("distance").classList.add("hidden");
+    document.getElementById("login").classList.remove("hidden");
+  }, 6500);
+};
+
+
+  function checkName(){
+  const correctName = "beta";  // ❤️ change to your secret name
+  const user = document.getElementById("nameInput").value.toLowerCase();
+
+  if(user === correctName){
+    document.getElementById("login").classList.add("hidden");
+    document.getElementById("start").classList.remove("hidden");
+  }else{
+    document.getElementById("errorMsg").innerText =
+      "Wrong name… try again my love 💔";
+  }
+}
+
+function openSurprise(){
+document.getElementById("start").classList.add("hidden");
+document.getElementById("surprise").classList.remove("hidden");
+}
+
+function startJourney(){
+document.getElementById("surprise").classList.add("hidden");
+document.getElementById("journey").classList.remove("hidden");
+
+const memories=document.querySelectorAll(".memory");
+memories.forEach((img,i)=>setTimeout(()=>img.classList.add("show"),i*500));
+
+setTimeout(()=>{
+document.getElementById("journey").classList.add("hidden");
+document.getElementById("final").classList.remove("hidden");
+document.getElementById("music").play();
+},7000);
+}
+
+function openGift(){
+document.getElementById("final").classList.add("hidden");
+document.getElementById("gift").classList.remove("hidden");
+}
+
+function openMarriage(){
+document.getElementById("gift").classList.add("hidden");
+document.getElementById("marriage").classList.remove("hidden");
+}
+
+function openHug(){
+document.getElementById("marriage").classList.add("hidden");
+document.getElementById("hug").classList.remove("hidden");
+}
+
+function openHeartFinal(){
+document.getElementById("hug").classList.add("hidden");
+document.getElementById("heartFinal").classList.remove("hidden");
+startHeartAnimation();
+}
+
+/* PARTICLE HEART */
+function startHeartAnimation(){
+const canvas=document.getElementById("heartCanvas");
+const ctx=canvas.getContext("2d");
+canvas.width=innerWidth;
+canvas.height=innerHeight;
+
+function heart(t,s=12){
+return{
+x:s*16*Math.pow(Math.sin(t),3),
+y:-s*(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))
+};
+}
+
+let particles=[];
+for(let i=0;i<500;i++){
+let t=Math.random()*Math.PI*2;
+let pos=heart(t,12);
+particles.push({
+x:(Math.random()-0.5)*canvas.width,
+y:(Math.random()-0.5)*canvas.height,
+tx:pos.x,
+ty:pos.y,
+size:Math.random()*2+1,
+glow:Math.random()*Math.PI*2,
+hue:Math.random()*360
+});
+}
+
+function draw(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+ctx.save();
+ctx.translate(canvas.width/2,canvas.height/2);
+
+particles.forEach(p=>{
+p.x+=(p.tx-p.x)*0.03;
+p.y+=(p.ty-p.y)*0.03;
+p.glow+=0.04;
+const a=(Math.sin(p.glow)+1)/2;
+
+ctx.beginPath();
+ctx.arc(p.x,p.y,p.size+a*2,0,Math.PI*2);
+ctx.fillStyle=`hsla(${p.hue},100%,65%,${a})`;
+ctx.shadowColor=`hsla(${p.hue},100%,65%,1)`;
+ctx.shadowBlur=12;
+ctx.fill();
+});
+
+ctx.restore();
+requestAnimationFrame(draw);
+}
+draw();
+}
+</script>
+
+</body>
+</html>
+
+
+
+    
+  
